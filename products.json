@@ -240,8 +240,8 @@
   },
   {
     "id": "yilbasi-canta",
-    "title": "Yılbaşı temalı ekose çanta",
-    "description": "Pembe-beyaz ekose kumaştan, fermuarlı, saplı çanta. Üzerinde aplike çam ağacı ve hediye paketleri var.",
+    "title": "Noel temalı makyaj çantası",
+    "description": "Bej-beyaz pötikare kumaştan, fermuarlı, saplı makyaj çantası. Üzerinde aplike çam ağacı ve hediye paketleri var.",
     "price": null,
     "currency": "TRY",
     "category": "Ev",
@@ -249,7 +249,7 @@
       "images/canta.jpg"
     ],
     "etsyUrl": "",
-    "shopierUrl": "",
+    "shopierUrl": "https://www.shopier.com/ArtMemby/53975508",
     "kind": "home",
     "sold": false
   }
