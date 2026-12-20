@@ -213,3 +213,4 @@ button.card{display:flex;flex-direction:column;align-items:stretch;text-align:le
 @media(max-width:860px){.gift.open .lid{transform:translate(40%,-14%) rotate(16deg) scale(.45)}.gift{margin-top:24px}}
 .gift .pol:nth-child(1){width:42%;left:3%}.gift .pol:nth-child(2){width:40%;right:3%}
 .gift .pol:nth-child(3){width:30%;left:35%;top:31%}
+.gift .pol:nth-child(3){top:27%}
