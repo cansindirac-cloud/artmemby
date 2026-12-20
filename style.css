@@ -214,3 +214,11 @@ button.card{display:flex;flex-direction:column;align-items:stretch;text-align:le
 .gift .pol:nth-child(1){width:42%;left:3%}.gift .pol:nth-child(2){width:40%;right:3%}
 .gift .pol:nth-child(3){width:30%;left:35%;top:31%}
 .gift .pol:nth-child(3){top:27%}
+/* logo */
+.brand{align-items:center}.brand .logo{width:52px;height:52px;border-radius:50%;box-shadow:0 2px 6px rgba(0,0,0,.12);margin-right:2px}
+footer .brand .logo{width:44px;height:44px}
+.lid-sticker{position:absolute;left:9%;top:10%;width:24%;height:auto;border-radius:50%;transform:rotate(-8deg);box-shadow:0 4px 10px rgba(0,0,0,.18)}
+.gift.open .lid-sticker{opacity:0;transition:opacity .3s}
+.paper .sign{display:flex;align-items:center;justify-content:flex-end;gap:12px}
+.stamp{width:72px;height:72px;border-radius:50%;transform:rotate(8deg);box-shadow:0 3px 8px rgba(0,0,0,.15)}
+@media(max-width:860px){.brand .logo{width:40px;height:40px}}
