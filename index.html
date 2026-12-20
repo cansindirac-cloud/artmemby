@@ -3,54 +3,90 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ArtMemby | El yapımı bez bebekler, kitap kılıfları ve dantel örtüler</title>
-<meta name="description" content="Doğal pamuk ve yünden, sevgiyle dikilmiş Waldorf tarzı bez bebekler, patchwork kitap kılıfları ve tığ işi dantel örtüler. Shopier veya Etsy üzerinden güvenle satın alın.">
+<title>ArtMemby | Elde dikilmiş bez bebekler</title>
+<meta name="description" content="Her birinin bir adı ve hikayesi olan, pamuk ve yünden elde dikilmiş Waldorf tarzı bez bebekler. Patchwork kitap kılıfları ve tığ işi dantel örtüler. Shopier veya Etsy üzerinden sipariş verin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:opsz,wght,SOFT@9..144,500..700,100&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="#">ArtMemby</a>
+  <a class="brand" href="#">ArtMemby<small>elde dikildi</small></a>
   <nav>
-    <a href="#urunler">Ürünler</a>
-    <a href="#hakkimda">Hakkımda</a>
-    <a href="https://www.etsy.com/shop/ArtMemby" target="_blank" rel="noopener">Etsy</a>
-    <a href="https://www.shopier.com/ArtMemby" target="_blank" rel="noopener">Shopier</a>
+    <a href="#bebekler">Bebekler</a>
+    <a href="#nasil">Nasıl yapılıyor</a>
+    <a href="#ev">Ev için</a>
+    <a href="#siparis">Sipariş</a>
   </nav>
 </header>
 
 <section class="hero">
   <div class="hero-text">
-    <span class="kicker">El yapımı · Doğal malzeme · Tek ve özel</span>
-    <h1>Sevgiyle dikilmiş bez bebekler</h1>
-    <p>Pamuklu kumaştan, yün dolgulu Waldorf tarzı bebekler; patchwork kitap kılıfları ve tığ işi dantel örtüler. Her parça tek tek, elde hazırlanır.</p>
-    <a class="btn" href="#urunler">Ürünleri gör</a>
+    <p class="hand">merhaba,</p>
+    <h1>Her bebeğin bir adı, bir hikayesi var.</h1>
+    <p>Kumaşını seçiyor, yüzünü şekillendiriyor, saçlarını tel tel dikiyorum. Pamuk ve yünden, sabırla. Bir bebeği bitirmem yaklaşık üç hafta sürüyor, ve hiçbiri bir diğerine benzemiyor.</p>
+    <a class="btn" href="#bebekler">Bebeklerle tanış</a>
   </div>
-  <img class="hero-img" id="hero-img" alt="ArtMemby el yapımı bez bebek">
-</section>
-<section class="promise">
-  <div><strong>Doğal malzeme</strong><span>Pamuk kumaş, yün dolgu, tiftik saç</span></div>
-  <div><strong>Tamamen el yapımı</strong><span>Bir bebek yaklaşık 3 haftada hazırlanır</span></div>
-  <div><strong>Hediye paketiyle</strong><span>Her sipariş özenle paketlenir</span></div>
-  <div><strong>Güvenli ödeme</strong><span>Türkiye'den Shopier, yurt dışından Etsy</span></div>
+  <div class="collage" id="collage"></div>
 </section>
 
-<section id="urunler" class="products">
-  <div class="filters" id="filters"></div>
-  <div class="grid" id="grid"></div>
+<section id="bebekler" class="dolls">
+  <div class="head">
+    <h2>Tanışalım</h2>
+    <p>Şu an yuva arayan bebekler. Her biri tek, aynısını bir daha dikmiyorum.</p>
+  </div>
+  <div id="doll-list"></div>
 </section>
 
-<section id="hakkimda" class="about">
-  <h2>Hakkımda</h2>
-  <p>ArtMemby'de her şey elde, doğal malzemelerle yapılıyor. Bebeklerimi pamuklu kumaştan dikip yünle dolduruyor, saçlarını tiftikten, ayakkabılarını tığla örüyorum. Kıyafetleri de kendi tasarımım. Her biri dünyada tek, yumuşak ve sarılmalık bir oyun arkadaşı olsun diye hazırlanıyor.</p>
-  <p>Bebeklerin yanında patchwork tekniğiyle kitap kılıfları ve tığ işi dantel masa örtüleri de hazırlıyorum.</p>
-  <p class="shops"><a class="btn" href="https://www.shopier.com/ArtMemby" target="_blank" rel="noopener">Shopier mağazam</a> <a class="btn alt" href="https://www.etsy.com/shop/ArtMemby" target="_blank" rel="noopener">Etsy mağazam</a></p>
+<section id="nasil" class="process">
+  <div class="head">
+    <h2>Bir bebek nasıl doğar?</h2>
+    <p class="hand big">yaklaşık 3 hafta, bir sürü sabır</p>
+  </div>
+  <ol class="steps" id="steps"></ol>
+</section>
+
+<section id="ev" class="home">
+  <div class="head">
+    <h2>Ev için de dikiyorum</h2>
+    <p>Patchwork kitap kılıfları ve tığ işi dantel örtüler. Bebekler gibi bunlar da tek tek, elde hazırlanıyor.</p>
+  </div>
+  <div class="grid" id="home-grid"></div>
+</section>
+
+<section class="note">
+  <div class="paper">
+    <p class="hand big">Sevgili misafir,</p>
+    <p>Bu bebekleri, bir çocuğun yıllarca yanında taşıyacağı bir arkadaş olsun diye dikiyorum. Doğal malzeme kullanıyorum, çünkü bir bebeğin elde ve yanakta yumuşak, sıcak durması gerekiyor. Kıyafetleri çıkarıp giydirilebilsin, saçları taranabilsin, oyunla eskisin istiyorum.</p>
+    <p>Aklına takılan bir şey olursa Shopier veya Etsy üzerinden bana yazabilirsin.</p>
+    <p class="hand sign">sevgiyle, ArtMemby</p>
+  </div>
+</section>
+
+<section id="siparis" class="order">
+  <h2>Nasıl sipariş verilir?</h2>
+  <div class="ways">
+    <a class="way" href="https://www.shopier.com/ArtMemby" target="_blank" rel="noopener">
+      <span class="hand">Türkiye'den</span>
+      <strong>Shopier</strong>
+      <span>Kartla güvenli ödeme, Türkiye içi kargo.</span>
+    </a>
+    <a class="way" href="https://www.etsy.com/shop/ArtMemby" target="_blank" rel="noopener">
+      <span class="hand">Yurt dışından</span>
+      <strong>Etsy</strong>
+      <span>Dünyanın her yerine gönderim. Bebeklerde gümrük ve kargo ücreti fiyata dahil.</span>
+    </a>
+  </div>
+  <p class="small">Her sipariş hediye paketinde gönderilir. Bebekler yıkanmaz, nemli bezle ya da sodayla silerek temizlenir.</p>
 </section>
 
 <footer>
-  <p>© <span id="year"></span> ArtMemby · Ödemeler Etsy ve Shopier üzerinden güvenle alınır.</p>
+  <span class="brand">ArtMemby</span>
+  <span>© <span id="year"></span> · Elde, sevgiyle dikildi.</span>
 </footer>
 
-<dialog id="detail"><div id="detail-body"></div><button class="close" id="close" aria-label="Kapat">×</button></dialog>
+<dialog id="detail"><button class="close" id="close" aria-label="Kapat">×</button><div id="detail-body"></div></dialog>
 <script src="app.js"></script>
 </body>
 </html>

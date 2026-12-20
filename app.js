@@ -1,53 +1,87 @@
-const fmt = (p, c) => new Intl.NumberFormat("tr-TR", { style: "currency", currency: c || "TRY" }).format(p);
-const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
-const safeUrl = (u) => (/^https:\/\//.test(u || "") ? u : "");
+{
 const SHOP_ETSY = "https://www.etsy.com/shop/ArtMemby";
 const SHOP_SHOPIER = "https://www.shopier.com/ArtMemby";
-let products = [], cat = "Tümü";
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+const safe = (u) => (/^https:\/\//.test(u || "") ? u : "");
+const img = (u, size = "il_794xN") => safe(u).replace("il_fullxfull", size);
+const money = (p, c) => new Intl.NumberFormat("tr-TR", { style: "currency", currency: c || "TRY", maximumFractionDigits: 0 }).format(p);
 
-function buyButtons(p) {
-  const etsy = safeUrl(p.etsyUrl) || SHOP_ETSY + "?search_query=" + encodeURIComponent((p.etsyTitle || p.title).split(/[,.]/).slice(0, 3).join(" ").replace(/\s+/g, " ").trim());
-  const shopier = safeUrl(p.shopierUrl) || SHOP_SHOPIER;
-  return `<div class="buy">
-    <a class="btn" href="${esc(shopier)}" target="_blank" rel="noopener">Shopier'den al</a>
-    <a class="btn alt" href="${esc(etsy)}" target="_blank" rel="noopener">Etsy'den al</a></div>`;
+const etsyLink = (p) => safe(p.etsyUrl) || SHOP_ETSY + "?search_query=" + encodeURIComponent((p.etsyTitle || p.title).split(/[,.]/).slice(0, 3).join(" ").replace(/\s+/g, " ").trim());
+const shopierLink = (p) => safe(p.shopierUrl) || SHOP_SHOPIER;
+const buy = (p) => `<div class="buy">
+  <a class="btn" href="${esc(shopierLink(p))}" target="_blank" rel="noopener">Shopier'den al</a>
+  <a class="btn line" href="${esc(etsyLink(p))}" target="_blank" rel="noopener">Etsy'den al</a></div>`;
+
+function gallery(p, key) {
+  const ims = (p.images || []).filter(safe);
+  return `<div class="gallery" data-g="${key}">
+    <div class="frame"><div class="strip">${ims.map((u, i) => `<img src="${esc(img(u))}" alt="${esc(p.name || p.title)}, fotoğraf ${i + 1}" loading="${i ? "lazy" : "eager"}">`).join("")}</div>
+    ${ims.length > 1 ? `<div class="arrows"><button data-d="-1" aria-label="Önceki fotoğraf">‹</button><button data-d="1" aria-label="Sonraki fotoğraf">›</button></div>` : ""}</div>
+    ${ims.length > 1 ? `<div class="thumbs">${ims.map((u, i) => `<button data-i="${i}" class="${i ? "" : "on"}" aria-label="Fotoğraf ${i + 1}"><img src="${esc(img(u, "il_170x135"))}" alt="" loading="lazy"></button>`).join("")}</div>` : ""}
+  </div>`;
 }
 
-function render() {
-  const cats = ["Tümü", ...new Set(products.map((p) => p.category).filter(Boolean))];
-  const f = document.getElementById("filters");
-  f.innerHTML = cats.length > 2 ? cats.map((c) => `<button class="${c === cat ? "on" : ""}">${esc(c)}</button>`).join("") : "";
-  f.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { cat = b.textContent; render(); }));
-  const list = products.filter((p) => cat === "Tümü" || p.category === cat);
-  const g = document.getElementById("grid");
-  let last = "";
-  g.innerHTML = list.map((p) => (cat === "Tümü" && p.category !== last ? `<h2 class="cat-title">${esc((last = p.category))}</h2>` : "") + `<article class="card" data-i="${products.indexOf(p)}">
-      <img loading="lazy" src="${esc(safeUrl((p.images || [])[0]))}" alt="${esc(p.title)}">
-      <div class="info"><h3>${esc(p.title)}</h3>
-      ${p.price ? `<span class="price">${esc(fmt(p.price, p.currency))}</span>` : ""}
-      ${buyButtons(p)}</div></article>`).join("");
-  g.querySelectorAll(".card").forEach((c) => c.addEventListener("click", (e) => {
-    if (e.target.closest("a")) return;
-    openDetail(products[c.dataset.i]);
-  }));
+function wireGallery(root) {
+  root.querySelectorAll(".gallery").forEach((g) => {
+    const strip = g.querySelector(".strip"), thumbs = [...g.querySelectorAll(".thumbs button")];
+    const cur = () => Math.round(strip.scrollLeft / strip.clientWidth);
+    const go = (i) => { const n = strip.children.length; i = (i + n) % n; strip.children[i].scrollIntoView({ behavior: "smooth", block: "nearest", inline: "start" }); };
+    g.querySelectorAll(".arrows button").forEach((b) => b.addEventListener("click", () => go(cur() + +b.dataset.d)));
+    thumbs.forEach((b) => b.addEventListener("click", () => go(+b.dataset.i)));
+    strip.addEventListener("scroll", () => { const i = cur(); thumbs.forEach((t, j) => t.classList.toggle("on", i === j)); }, { passive: true });
+    strip.tabIndex = 0;
+    strip.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") go(cur() + 1); if (e.key === "ArrowLeft") go(cur() - 1); });
+  });
+}
+
+function render(products) {
+  const dolls = products.filter((p) => p.kind === "doll");
+  const home = products.filter((p) => p.kind !== "doll");
+  const pick = (id, n) => { const p = products.find((x) => x.id === id); return p && p.images[n]; };
+
+  const col = [["mandalina-bez-bebek", 4, "Mandalina"], ["kar-tanesi-bez-bebek", 5, "Kar Tanesi"], ["waldorf-bez-bebek", 6, "adını sen koy"]];
+  document.getElementById("collage").innerHTML = col.map(([id, n, label]) => pick(id, n) ? `<a class="pol" href="#${id}"><img src="${esc(img(pick(id, n)))}" alt="${esc(label)}"><span>${esc(label)}</span></a>` : "").join("");
+
+  document.getElementById("doll-list").innerHTML = dolls.map((p, k) => `<article class="doll" id="${esc(p.id)}">
+    ${gallery(p, k)}
+    <div>
+      <p class="name">${esc(p.name)}</p>
+      <p class="tag">${esc(p.tagline)}</p>
+      <p class="story">${esc(p.story)}</p>
+      <ul class="chips">${(p.details || []).map((d) => `<li>${esc(d)}</li>`).join("")}</ul>
+      <div class="price-row"><span class="price">${esc(money(p.price, p.currency))}</span>${buy(p)}</div>
+    </div></article>`).join("");
+
+  const steps = [
+    ["mandalina-bez-bebek", 7, "Önce baş", "Yünü sıkıca sarıp pamuklu tenle kaplıyorum. Yüz, burnu ve yanakları buradan çıkıyor."],
+    ["kar-tanesi-bez-bebek", 7, "Saçlar tel tel", "Tiftik ve yün saçları başa tek tek dikiyorum. Bebeğin karakteri en çok burada ortaya çıkıyor."],
+    ["mandalina-bez-bebek", 2, "Kıyafetler", "Hırka, başlık, elbise, patik. Hepsini ayrı ayrı örüp dikiyorum, çıkarıp giydirilebiliyor."],
+    ["waldorf-bez-bebek", 7, "Yola hazır", "Her bebek hediye paketinde, bazen yanında küçük bir lavanta kesesiyle yola çıkıyor."],
+  ];
+  document.getElementById("steps").innerHTML = steps.map(([id, n, t, d]) => `<li>${pick(id, n) ? `<img src="${esc(img(pick(id, n), "il_570xN"))}" alt="${esc(t)}" loading="lazy">` : ""}<h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join("");
+
+  const grid = document.getElementById("home-grid");
+  grid.innerHTML = home.map((p) => `<article class="card" tabindex="0" data-id="${esc(p.id)}">
+    <img src="${esc(img(p.images[0], "il_570xN"))}" alt="${esc(p.title)}" loading="lazy">
+    <h3>${esc(p.title)}</h3><p class="price">${esc(money(p.price, p.currency))}</p><p class="more">yakından bak →</p></article>`).join("");
+  grid.querySelectorAll(".card").forEach((c) => {
+    const open = () => openDetail(products.find((p) => p.id === c.dataset.id));
+    c.addEventListener("click", open);
+    c.addEventListener("keydown", (e) => { if (e.key === "Enter") open(); });
+  });
+  wireGallery(document.getElementById("doll-list"));
 }
 
 function openDetail(p) {
-  const imgs = (p.images || []).map(safeUrl).filter(Boolean);
   const body = document.getElementById("detail-body");
-  body.innerHTML = `<div class="detail"><div><img id="main" src="${esc(imgs[0] || "")}" alt="${esc(p.title)}">
-    <div class="thumbs">${imgs.map((u) => `<img src="${esc(u)}" alt="">`).join("")}</div></div>
-    <div><h2>${esc(p.title)}</h2>${p.price ? `<div class="price">${esc(fmt(p.price, p.currency))}</div>` : ""}
-    <p>${esc(p.description)}</p>${buyButtons(p)}</div></div>`;
-  body.querySelectorAll(".thumbs img").forEach((t) => t.addEventListener("click", () => (body.querySelector("#main").src = t.src)));
+  body.innerHTML = `<div class="dbody">${gallery(p, "d")}<div><h2>${esc(p.title)}</h2>
+    <span class="price">${esc(money(p.price, p.currency))}</span><p class="desc">${esc(p.description)}</p>${buy(p)}</div></div>`;
+  wireGallery(body);
   document.getElementById("detail").showModal();
 }
 
 document.getElementById("close").addEventListener("click", () => document.getElementById("detail").close());
+document.getElementById("detail").addEventListener("click", (e) => { if (e.target.id === "detail") e.target.close(); });
 document.getElementById("year").textContent = new Date().getFullYear();
-fetch("products.json").then((r) => r.json()).then((d) => {
-  products = d;
-  const hero = d.find((p) => p.category === "Bez Bebekler" && p.images && p.images[0]);
-  if (hero) document.getElementById("hero-img").src = safeUrl(hero.images[0]);
-  render();
-});
+fetch("products.json").then((r) => r.json()).then(render);
+}

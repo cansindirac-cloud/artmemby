@@ -18,7 +18,17 @@
     ],
     "etsyTitle": "toys, Fabric dolls, waldorf doll,birthday gift,christmas gift ,handmade , baby",
     "etsyUrl": "",
-    "shopierUrl": ""
+    "shopierUrl": "",
+    "kind": "doll",
+    "name": "Kar Tanesi",
+    "tagline": "Kıvırcık saçlı, tilki kazaklı",
+    "details": [
+      "35 cm",
+      "Pamuk kumaş, yün dolgu",
+      "Çıkarılabilir kıyafetler",
+      "Hediye paketinde"
+    ],
+    "story": "Kar Tanesi'nin saçlarını tel tel diktim, bu yüzden her kıvrımı biraz farklı. Tilki motifli kazağını, örgü pantolonunu ve minik patiklerini tek tek ördüm. Yanında bir de ekose gömleği var, canı sıkılınca üstünü değiştirebilsin diye."
   },
   {
     "id": "mandalina-bez-bebek",
@@ -40,7 +50,17 @@
     ],
     "etsyTitle": "Dolls, toys, personalized toys  fabric dolls, christmas gift ,birthday gift, thanksgiving gift,  noel gift, Waldorf doll,handmade gift, baby",
     "etsyUrl": "",
-    "shopierUrl": ""
+    "shopierUrl": "",
+    "kind": "doll",
+    "name": "Mandalina",
+    "tagline": "Kızıl saçlı, sarı başlıklı",
+    "details": [
+      "Pamuk kumaş, yün dolgu",
+      "Elde örülmüş başlık ve hırka",
+      "Çıkarılabilir kıyafetler",
+      "Hediye paketinde"
+    ],
+    "story": "Mandalina zamanı doğdu, adını da oradan aldı. Kızıl saçları, sarı örgü başlığı, yeşil hırkası ve çiçekli elbisesiyle kolunda küçük bir sepet mandalina taşıyor. Ayağında elde örülmüş kırmızı ayakkabılar var."
   },
   {
     "id": "molly-bez-bebek",
@@ -61,7 +81,17 @@
     ],
     "etsyTitle": "Big Comfy Couch ,Molly doll   ,fabric toys, birthday gift,handmade doll",
     "etsyUrl": "",
-    "shopierUrl": ""
+    "shopierUrl": "",
+    "kind": "doll",
+    "name": "Molly",
+    "tagline": "Kırmızı burunlu, mavi elbiseli",
+    "details": [
+      "30 cm",
+      "Pamuk kumaş ten, yün ve pamuk ip saç",
+      "Tığ işi ayakkabılar",
+      "Hediye paketinde"
+    ],
+    "story": "Molly'nin saçları pamuk ip ve yünden. Beyaz yakalı mavi elbisesinin eteğinde ince bir dantel var, ayakkabılarını tığla ördüm. Onu çok sevecek bir yuva arıyor."
   },
   {
     "id": "waldorf-bez-bebek",
@@ -82,7 +112,17 @@
     ],
     "etsyTitle": "Dolls, fabric dolls, toys, Waldorf, handmade doll",
     "etsyUrl": "",
-    "shopierUrl": ""
+    "shopierUrl": "",
+    "kind": "doll",
+    "name": "Adını sen koy",
+    "tagline": "Salopetli, kıvırcık saçlı Waldorf bebek",
+    "details": [
+      "35 cm",
+      "Tiftik saç, pamuk ten, yün dolgu",
+      "Lavanta kesesi hediyeli",
+      "Hediye paketinde"
+    ],
+    "story": "Bu küçük beyefendinin henüz bir adı yok, onu ilk kucaklayan koysun istedim. Kıvırcık saçları tiftikten, ekose gömleğini ve kahverengi salopetini kendim tasarladım. Yanında hediye olarak küçük bir lavanta kesesiyle geliyor."
   },
   {
     "id": "patchwork-kitap-kilifi-1",
@@ -100,7 +140,8 @@
     ],
     "etsyTitle": "Handmade quilted book sleeve, cotton patchwork book cover, gift for book lovers, padded book protector, handmade birthday gift, private gift",
     "etsyUrl": "",
-    "shopierUrl": ""
+    "shopierUrl": "",
+    "kind": "home"
   },
   {
     "id": "patchwork-kitap-kilifi-2",
@@ -117,7 +158,8 @@
     ],
     "etsyTitle": "Handmade quilted book sleeve, cotton patchwork book cover, gift for book lovers, padded book protector, handmade birthday gift, private gift",
     "etsyUrl": "",
-    "shopierUrl": ""
+    "shopierUrl": "",
+    "kind": "home"
   },
   {
     "id": "tig-isi-masa-ortusu-150",
@@ -136,7 +178,8 @@
     ],
     "etsyTitle": "with a diameter of 150 cm, crochet knitting technique. lace tablecloth , vintage, handmade lace tablecloth",
     "etsyUrl": "",
-    "shopierUrl": ""
+    "shopierUrl": "",
+    "kind": "home"
   },
   {
     "id": "islemeli-dantel-ortu-85",
@@ -155,7 +198,8 @@
     ],
     "etsyTitle": "Embroidered lace tablecloth, gift,lace tablecloth , vintage, handmade lace tablecloth.thanksgiving day.",
     "etsyUrl": "",
-    "shopierUrl": ""
+    "shopierUrl": "",
+    "kind": "home"
   },
   {
     "id": "dantel-masa-ortusu-100",
@@ -172,6 +216,7 @@
     ],
     "etsyTitle": "lace tablecloth ,vintage, handmade lace tablecloth",
     "etsyUrl": "",
-    "shopierUrl": ""
+    "shopierUrl": "",
+    "kind": "home"
   }
 ]
