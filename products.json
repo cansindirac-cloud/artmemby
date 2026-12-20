@@ -28,7 +28,9 @@
       "Çıkarılabilir kıyafetler",
       "Hediye paketinde"
     ],
-    "story": "Kar Tanesi'nin saçlarını tel tel diktim, bu yüzden her kıvrımı biraz farklı. Tilki motifli kazağını, örgü pantolonunu ve minik patiklerini tek tek ördüm. Yanında bir de ekose gömleği var, canı sıkılınca üstünü değiştirebilsin diye."
+    "story": "Kar Tanesi'nin saçlarını tel tel diktim, bu yüzden her kıvrımı biraz farklı. Tilki motifli kazağını, örgü pantolonunu ve minik patiklerini tek tek ördüm. Yanında bir de ekose gömleği var, canı sıkılınca üstünü değiştirebilsin diye.",
+    "hello": "Merhaba, ben Kar Tanesi.",
+    "size": "35 cm"
   },
   {
     "id": "mandalina-bez-bebek",
@@ -60,7 +62,9 @@
       "Çıkarılabilir kıyafetler",
       "Hediye paketinde"
     ],
-    "story": "Mandalina zamanı doğdu, adını da oradan aldı. Kızıl saçları, sarı örgü başlığı, yeşil hırkası ve çiçekli elbisesiyle kolunda küçük bir sepet mandalina taşıyor. Ayağında elde örülmüş kırmızı ayakkabılar var."
+    "story": "Mandalina zamanı doğdu, adını da oradan aldı. Kızıl saçları, sarı örgü başlığı, yeşil hırkası ve çiçekli elbisesiyle kolunda küçük bir sepet mandalina taşıyor. Ayağında elde örülmüş kırmızı ayakkabılar var.",
+    "hello": "Merhaba, ben Mandalina.",
+    "size": ""
   },
   {
     "id": "molly-bez-bebek",
@@ -91,7 +95,9 @@
       "Tığ işi ayakkabılar",
       "Hediye paketinde"
     ],
-    "story": "Molly'nin saçları pamuk ip ve yünden. Beyaz yakalı mavi elbisesinin eteğinde ince bir dantel var, ayakkabılarını tığla ördüm. Onu çok sevecek bir yuva arıyor."
+    "story": "Molly'nin saçları pamuk ip ve yünden. Beyaz yakalı mavi elbisesinin eteğinde ince bir dantel var, ayakkabılarını tığla ördüm. Onu çok sevecek bir yuva arıyor.",
+    "hello": "Merhaba, ben Molly.",
+    "size": "30 cm"
   },
   {
     "id": "waldorf-bez-bebek",
@@ -122,7 +128,9 @@
       "Lavanta kesesi hediyeli",
       "Hediye paketinde"
     ],
-    "story": "Bu küçük beyefendinin henüz bir adı yok, onu ilk kucaklayan koysun istedim. Kıvırcık saçları tiftikten, ekose gömleğini ve kahverengi salopetini kendim tasarladım. Yanında hediye olarak küçük bir lavanta kesesiyle geliyor."
+    "story": "Bu küçük beyefendinin henüz bir adı yok, onu ilk kucaklayan koysun istedim. Kıvırcık saçları tiftikten, ekose gömleğini ve kahverengi salopetini kendim tasarladım. Yanında hediye olarak küçük bir lavanta kesesiyle geliyor.",
+    "hello": "Merhaba, henüz bir adım yok.",
+    "size": "35 cm"
   },
   {
     "id": "patchwork-kitap-kilifi-1",

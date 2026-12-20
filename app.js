@@ -45,8 +45,7 @@ function render(products) {
   document.getElementById("doll-list").innerHTML = dolls.map((p, k) => `<article class="doll" id="${esc(p.id)}">
     ${gallery(p, k)}
     <div>
-      <p class="name">${esc(p.name)}</p>
-      <p class="tag">${esc(p.tagline)}</p>
+      <div class="gtag"><p class="hello">${esc(p.hello || p.name)}</p><p class="meta">${esc([p.tagline, p.size].filter(Boolean).join(" · "))}</p></div>
       <p class="story">${esc(p.story)}</p>
       <ul class="chips">${(p.details || []).map((d) => `<li>${esc(d)}</li>`).join("")}</ul>
       <div class="price-row"><span class="price">${esc(money(p.price, p.currency))}</span>${buy(p)}</div>
@@ -56,9 +55,17 @@ function render(products) {
     ["mandalina-bez-bebek", 7, "Önce baş", "Yünü sıkıca sarıp pamuklu tenle kaplıyorum. Yüz, burnu ve yanakları buradan çıkıyor."],
     ["kar-tanesi-bez-bebek", 7, "Saçlar tel tel", "Tiftik ve yün saçları başa tek tek dikiyorum. Bebeğin karakteri en çok burada ortaya çıkıyor."],
     ["mandalina-bez-bebek", 2, "Kıyafetler", "Hırka, başlık, elbise, patik. Hepsini ayrı ayrı örüp dikiyorum, çıkarıp giydirilebiliyor."],
-    ["waldorf-bez-bebek", 7, "Yola hazır", "Her bebek hediye paketinde, bazen yanında küçük bir lavanta kesesiyle yola çıkıyor."],
+    ["kar-tanesi-bez-bebek", 4, "Son dokunuşlar", "Yanaklarına biraz pembe, saçlarına son bir düzen. Sonra kraft kağıda sarılıp yola çıkıyor."],
   ];
   document.getElementById("steps").innerHTML = steps.map(([id, n, t, d]) => `<li>${pick(id, n) ? `<img src="${esc(img(pick(id, n), "il_570xN"))}" alt="${esc(t)}" loading="lazy">` : ""}<h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join("");
+
+  const box = [
+    ["kar-tanesi-bez-bebek", 6, "Kraft kağıt, kurdele", "Kutu elinde açılana kadar sürpriz kalsın diye özenle sarılıyor."],
+    ["molly-bez-bebek", 7, "Bebek ve tüm kıyafetleri", "Kıyafetler çıkarılıp giydirilebiliyor, oyun da kutuyla birlikte başlıyor."],
+    ["waldorf-bez-bebek", 5, "Puantiyeli kutu, fiyonk", "Doğrudan hediye edebileceğin şekilde, açmaya kıyamayacağın bir paket."],
+    ["waldorf-bez-bebek", 7, "Küçük bir sürpriz", "Waldorf bebeğin yanında elde örülmüş mandalinalı bir lavanta kesesi geliyor."],
+  ];
+  document.getElementById("box-grid").innerHTML = box.map(([id, n, t, d]) => pick(id, n) ? `<figure><img src="${esc(img(pick(id, n), "il_570xN"))}" alt="${esc(t)}" loading="lazy"><figcaption>${esc(t)}<small>${esc(d)}</small></figcaption></figure>` : "").join("");
 
   const grid = document.getElementById("home-grid");
   grid.innerHTML = home.map((p) => `<article class="card" tabindex="0" data-id="${esc(p.id)}">
@@ -83,5 +90,11 @@ function openDetail(p) {
 document.getElementById("close").addEventListener("click", () => document.getElementById("detail").close());
 document.getElementById("detail").addEventListener("click", (e) => { if (e.target.id === "detail") e.target.close(); });
 document.getElementById("year").textContent = new Date().getFullYear();
-fetch("products.json").then((r) => r.json()).then(render);
+const gift = document.getElementById("gift");
+document.getElementById("lid").addEventListener("click", () => gift.classList.add("open"));
+fetch("products.json").then((r) => r.json()).then((d) => {
+  render(d);
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) gift.classList.add("open"); else setTimeout(() => gift.classList.add("open"), 3500);
+});
 }

@@ -15,6 +15,7 @@
   <a class="brand" href="#">ArtMemby<small>elde dikildi</small></a>
   <nav>
     <a href="#bebekler">Bebekler</a>
+    <a href="#kutu">Hediye paketi</a>
     <a href="#nasil">Nasıl yapılıyor</a>
     <a href="#ev">Ev için</a>
     <a href="#siparis">Sipariş</a>
@@ -27,9 +28,25 @@
     <h1>Her bebeğin bir adı, bir hikayesi var.</h1>
     <p>Kumaşını seçiyor, yüzünü şekillendiriyor, saçlarını tel tel dikiyorum. Pamuk ve yünden, sabırla. Bir bebeği bitirmem yaklaşık üç hafta sürüyor, ve hiçbiri bir diğerine benzemiyor.</p>
     <a class="btn" href="#bebekler">Bebeklerle tanış</a>
+    <p class="hand hint" id="hint">kurdeleyi çek, kutu açılsın ↗</p>
   </div>
-  <div class="collage" id="collage"></div>
+  <div class="gift" id="gift">
+    <div class="collage" id="collage"></div>
+    <button class="lid" id="lid" aria-label="Hediye kutusunu aç">
+      <span class="ribbon-v"></span><span class="ribbon-h"></span><svg class="bow" viewBox="0 0 200 150" aria-hidden="true">
+        <path d="M96 78 L64 140 L78 134 L86 148 L104 82Z" fill="#c95f1a"/>
+        <path d="M104 78 L136 140 L122 134 L114 148 L96 82Z" fill="#d86a22"/>
+        <path d="M100 70 C64 8 8 14 16 58 C22 96 66 94 100 70Z" fill="#e2762b"/>
+        <path d="M100 70 C70 40 34 36 32 58 C30 78 64 84 100 70Z" fill="#b9551a" opacity=".55"/>
+        <path d="M100 70 C136 8 192 14 184 58 C178 96 134 94 100 70Z" fill="#e2762b"/>
+        <path d="M100 70 C130 40 166 36 168 58 C170 78 136 84 100 70Z" fill="#b9551a" opacity=".55"/>
+        <rect x="86" y="54" width="28" height="32" rx="9" fill="#d0661f"/>
+      </svg>
+      <span class="lid-note hand">senin için</span>
+    </button>
+  </div>
 </section>
+<div class="ribbon-divider" aria-hidden="true"></div>
 
 <section id="bebekler" class="dolls">
   <div class="head">
@@ -37,6 +54,15 @@
     <p>Şu an yuva arayan bebekler. Her biri tek, aynısını bir daha dikmiyorum.</p>
   </div>
   <div id="doll-list"></div>
+</section>
+
+<section id="kutu" class="box">
+  <div class="head">
+    <p class="hand big">hediye paketi benden</p>
+    <h2>Kutuyu açtığında</h2>
+    <p>Her sipariş, eline aldığın an hediye olduğu belli olsun diye kraft kağıda sarılıp kurdeleyle bağlanıyor.</p>
+  </div>
+  <div class="box-grid" id="box-grid"></div>
 </section>
 
 <section id="nasil" class="process">
