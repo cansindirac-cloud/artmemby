@@ -8,7 +8,9 @@ const money = (p, c) => !p ? "Fiyatı Shopier'de" : new Intl.NumberFormat("tr-TR
 
 const etsyLink = (p) => safe(p.etsyUrl) || SHOP_ETSY;
 const shopierLink = (p) => safe(p.shopierUrl) || SHOP_SHOPIER;
-const buy = (p) => p.sold ? `<p class="sold">yuvasını buldu ♡</p>` : `<div class="buy">
+const buy = (p) => p.sold ? `<p class="sold">yuvasını buldu ♡</p>` : p.etsyOnly ? `<div class="buy">
+  <a class="btn" href="${esc(etsyLink(p))}" target="_blank" rel="noopener">Etsy'den al</a></div>
+  <p class="find">Bu bebek yalnızca Etsy mağazamda.</p>` : `<div class="buy">
   <a class="btn" href="${esc(shopierLink(p))}" target="_blank" rel="noopener">${p.shopierUrl ? "Shopier'den al" : "Shopier'de gör"}</a>
   <a class="alt-link" href="${esc(etsyLink(p))}" target="_blank" rel="noopener">Yurt dışındaysan → Etsy</a></div>
   ${p.shopierUrl ? "" : `<p class="find">Shopier mağazama yönlendirileceksin.</p>`}`;
@@ -110,7 +112,7 @@ function setupBuybar(dolls) {
     bar.hidden = false;
     document.getElementById("bb-name").textContent = p.name;
     document.getElementById("bb-price").textContent = money(p.price, p.currency);
-    const a = document.getElementById("bb-btn"); a.href = shopierLink(p); a.textContent = p.shopierUrl ? "Shopier'den al" : "Shopier'de gör";
+    const a = document.getElementById("bb-btn"); a.href = p.etsyOnly ? etsyLink(p) : shopierLink(p); a.textContent = p.etsyOnly ? "Etsy'den al" : p.shopierUrl ? "Shopier'den al" : "Shopier'de gör";
   };
   const io = new IntersectionObserver((es) => { es.forEach((e) => vis.set(e.target.id, e.isIntersecting)); update(); }, { rootMargin: "-35% 0px -35% 0px" });
   document.querySelectorAll(".doll").forEach((el) => io.observe(el));

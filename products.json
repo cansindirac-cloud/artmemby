@@ -101,7 +101,8 @@
     "story": "Molly'nin saçları pamuk ip ve yünden. Beyaz yakalı mavi elbisesinin eteğinde ince bir dantel var, ayakkabılarını tığla ördüm. Onu çok sevecek bir yuva arıyor.",
     "hello": "Merhaba, ben Molly.",
     "size": "30 cm",
-    "sold": false
+    "sold": false,
+    "etsyOnly": true
   },
   {
     "id": "waldorf-bez-bebek",
