@@ -196,7 +196,7 @@
     "id": "portakal-organizer",
     "title": "Mandalinalı tablet ve çalışma çantası",
     "description": "Mandalina desenli, fermuarlı, kapitone dolgulu tablet ve çalışma çantası. İçinde tablet, defter, kalem ve küçük eşyalar için cepler ve bölmeler var.",
-    "price": null,
+    "price": 1400,
     "currency": "TRY",
     "category": "Ev",
     "images": [
@@ -212,7 +212,7 @@
     "id": "cicekli-laptop-kilifi",
     "title": "Çiçekli tablet çantası",
     "description": "Çiçek desenli pamuklu kumaştan, fermuarlı, kapitone dolgulu tablet çantası.",
-    "price": null,
+    "price": 550,
     "currency": "TRY",
     "category": "Ev",
     "images": [
@@ -228,7 +228,7 @@
     "id": "patchwork-yelek",
     "title": "Patchwork yelek",
     "description": "Mavi ve pembe tonlarda pamuklu kumaşlardan patchwork yelek. Önü bağcıklı, iki cepli.",
-    "price": null,
+    "price": 2000,
     "currency": "TRY",
     "category": "Ev",
     "images": [
@@ -243,7 +243,7 @@
     "id": "balkabagi-amerikan-servis",
     "title": "Balkabağı amerikan servis",
     "description": "Balkabağı şeklinde, çiçekli kumaşlardan patchwork amerikan servis. Sonbahar sofraları için.",
-    "price": null,
+    "price": 500,
     "currency": "TRY",
     "category": "Ev",
     "images": [
