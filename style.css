@@ -58,7 +58,7 @@ nav{display:flex;gap:6px 22px;flex-wrap:wrap}nav a{text-decoration:none;font-wei
 .steps p{margin:0;color:#d5d8c6;font-size:.98rem}
 
 .home{padding:clamp(48px,8vw,104px) 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:28px;max-width:1240px;margin:0 auto;padding:0 clamp(16px,5vw,64px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:28px;max-width:1240px;margin:0 auto;padding:0 clamp(16px,5vw,64px)}
 .card{background:#fff;padding:10px 10px 18px;box-shadow:0 6px 20px rgba(45,42,36,.08);cursor:pointer;transition:transform .2s;border-radius:4px}
 .card:nth-child(odd){transform:rotate(-.8deg)}.card:nth-child(even){transform:rotate(.8deg)}.card:hover{transform:rotate(0) translateY(-4px)}
 .card img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:2px}
@@ -71,7 +71,7 @@ nav{display:flex;gap:6px 22px;flex-wrap:wrap}nav a{text-decoration:none;font-wei
 
 .order{max-width:1000px;margin:0 auto;padding:clamp(48px,7vw,90px) clamp(16px,5vw,64px);text-align:center}
 .order h2{font-size:clamp(2rem,4vw,2.8rem);margin-bottom:28px}
-.ways{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .way{display:flex;flex-direction:column;gap:4px;padding:28px;border:2px dashed var(--green2);border-radius:20px;text-decoration:none;transition:background .2s}
 .way:hover{background:#fff}.way strong{font-family:var(--serif);font-size:2rem;color:var(--green)}.way span:last-child{color:var(--soft)}
 .small{color:var(--soft);font-size:.92rem;margin-top:24px}
@@ -160,3 +160,5 @@ button.card{display:flex;flex-direction:column;align-items:stretch;text-align:le
 .facts{list-style:none;padding:0;margin:36px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;text-align:left}
 .facts li{background:#fff;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:4px;box-shadow:0 4px 14px rgba(45,42,36,.06)}
 .facts strong{font-family:var(--hand);font-size:1.5rem;line-height:1.1;color:var(--tangd)}.facts span{font-size:.94rem;color:var(--soft)}
+.order{max-width:1180px}.facts{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:860px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
