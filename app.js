@@ -40,7 +40,7 @@ function render(products) {
   const home = products.filter((p) => p.kind !== "doll");
   const pick = (id, n) => { const p = products.find((x) => x.id === id); return p && p.images[n]; };
 
-  const col = [["mandalina-bez-bebek", 4, "Mandalina"], ["kar-tanesi-bez-bebek", 5, "Kar Tanesi"], ["waldorf-bez-bebek", 6, "adını sen koy"]];
+  const col = [["mandalina-bez-bebek", 4, "Mandalina"], ["kar-tanesi-bez-bebek", 5, "Kar Tanesi"], ["waldorf-bez-bebek", 6, "Kıvırcık"]];
   document.getElementById("collage").innerHTML = col.map(([id, n, label]) => pick(id, n) ? `<a class="pol" href="#${id}"><img src="${esc(img(pick(id, n)))}" alt="${esc(label)}"><span>${esc(label)}</span></a>` : "").join("");
 
   const open = dolls.filter((p) => !p.sold).length;
@@ -68,7 +68,7 @@ function render(products) {
     ["kar-tanesi-bez-bebek", 6, "Kraft kağıt, kurdele", "Kutu elinde açılana kadar sürpriz kalsın diye özenle sarılıyor."],
     ["molly-bez-bebek", 7, "Bebek ve tüm kıyafetleri", "Kıyafetler çıkarılıp giydirilebiliyor, oyun da kutuyla birlikte başlıyor."],
     ["waldorf-bez-bebek", 5, "Puantiyeli kutu, fiyonk", "Doğrudan hediye edebileceğin şekilde, açmaya kıyamayacağın bir paket."],
-    ["waldorf-bez-bebek", 7, "Küçük bir sürpriz", "Waldorf bebeğin yanında elde örülmüş mandalinalı bir lavanta kesesi geliyor."],
+    ["waldorf-bez-bebek", 7, "Küçük bir sürpriz", "Kıvırcık'ın yanında elde örülmüş mandalinalı bir lavanta kesesi geliyor."],
   ];
   document.getElementById("box-grid").innerHTML = box.map(([id, n, t, d]) => pick(id, n) ? `<figure><img src="${esc(img(pick(id, n), "il_570xN"))}" alt="${esc(t)}" loading="lazy"><figcaption>${esc(t)}<small>${esc(d)}</small></figcaption></figure>` : "").join("");
 

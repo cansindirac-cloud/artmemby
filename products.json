@@ -104,7 +104,7 @@
   },
   {
     "id": "waldorf-bez-bebek",
-    "title": "Waldorf bez bebek, salopetli",
+    "title": "Kıvırcık, salopetli Waldorf bez bebek",
     "description": "Waldorf tarzında, doğal malzemelerle diktiğim dünyada tek, özel tasarım bir bez bebek. Kıvırcık saçları tiftik (mohair), teni pamuklu kumaş, içi yün dolgu. Ekose gömleği ve kahverengi salopeti de benim tasarımım.\n\n35 cm boyunda. Hediye paketiyle ve yanında hediye bir lavanta kesesiyle gelir. Doğal, yumuşak bir oyun arkadaşı. Sevgiyle kullan.",
     "price": 12000.0,
     "currency": "TRY",
@@ -123,16 +123,16 @@
     "etsyUrl": "",
     "shopierUrl": "",
     "kind": "doll",
-    "name": "Adını sen koy",
-    "tagline": "Adını sen koyacaksın",
+    "name": "Kıvırcık",
+    "tagline": "Salopetli, kıvırcık saçlı Waldorf bebek",
     "details": [
       "35 cm",
       "Tiftik saç, pamuk ten, yün dolgu",
       "Lavanta kesesi hediyeli",
       "Hediye paketinde"
     ],
-    "story": "Bu bebeğin adını sen koyacaksın. Henüz bir adı yok, çünkü onu ilk kucaklayan koysun istedim. Kıvırcık saçları tiftikten, ekose gömleğini ve kahverengi salopetini kendim tasarladım. Yanında hediye olarak küçük bir lavanta kesesiyle geliyor.",
-    "hello": "Merhaba, henüz bir adım yok.",
+    "story": "Adı Kıvırcık, saçlarından belli. Saçları tiftikten, ekose gömleğini ve kahverengi salopetini kendim tasarladım. Yanında hediye olarak küçük bir lavanta kesesiyle geliyor.",
+    "hello": "Merhaba, ben Kıvırcık.",
     "size": "35 cm",
     "sold": false
   },
@@ -170,67 +170,6 @@
       "https://i.etsystatic.com/30795214/r/il/878060/7859188059/il_fullxfull.7859188059_b0ch.jpg"
     ],
     "etsyTitle": "Handmade quilted book sleeve, cotton patchwork book cover, gift for book lovers, padded book protector, handmade birthday gift, private gift",
-    "etsyUrl": "",
-    "shopierUrl": "",
-    "kind": "home",
-    "sold": false
-  },
-  {
-    "id": "tig-isi-masa-ortusu-150",
-    "title": "Tığ işi masa örtüsü, 150 cm",
-    "description": "Pamuk ipten tığ işi tekniğiyle ördüğüm el yapımı yuvarlak masa örtüsü. Çap: 150 cm. Renk: bej.",
-    "price": 5373.0,
-    "currency": "TRY",
-    "category": "Dantel Örtüler",
-    "images": [
-      "https://i.etsystatic.com/30795214/r/il/70297f/5357558162/il_fullxfull.5357558162_rf0a.jpg",
-      "https://i.etsystatic.com/30795214/r/il/03909c/5405725445/il_fullxfull.5405725445_sfd0.jpg",
-      "https://i.etsystatic.com/30795214/r/il/4251a3/5357558880/il_fullxfull.5357558880_j8rf.jpg",
-      "https://i.etsystatic.com/30795214/r/il/4bc85a/5405726101/il_fullxfull.5405726101_jrd3.jpg",
-      "https://i.etsystatic.com/30795214/r/il/8d5ee0/5405726423/il_fullxfull.5405726423_9pmg.jpg",
-      "https://i.etsystatic.com/30795214/r/il/4af5fa/5357560066/il_fullxfull.5357560066_qbap.jpg"
-    ],
-    "etsyTitle": "with a diameter of 150 cm, crochet knitting technique. lace tablecloth , vintage, handmade lace tablecloth",
-    "etsyUrl": "",
-    "shopierUrl": "",
-    "kind": "home",
-    "sold": false
-  },
-  {
-    "id": "islemeli-dantel-ortu-85",
-    "title": "İşlemeli dantel örtü, 85 × 85 cm",
-    "description": "Keten üzerine işlemeli, pamuk ip dantel kenarlı vintage masa örtüsü. Ölçü: 85 × 85 cm.",
-    "price": 4925.0,
-    "currency": "TRY",
-    "category": "Dantel Örtüler",
-    "images": [
-      "https://i.etsystatic.com/30795214/r/il/49660f/5357725068/il_fullxfull.5357725068_ksd2.jpg",
-      "https://i.etsystatic.com/30795214/r/il/a6f71b/5405891887/il_fullxfull.5405891887_ds7t.jpg",
-      "https://i.etsystatic.com/30795214/r/il/e8d6b0/5405892471/il_fullxfull.5405892471_sfzx.jpg",
-      "https://i.etsystatic.com/30795214/r/il/3dffe4/5357727872/il_fullxfull.5357727872_e6m3.jpg",
-      "https://i.etsystatic.com/30795214/r/il/18617d/5405893643/il_fullxfull.5405893643_qc3r.jpg",
-      "https://i.etsystatic.com/30795214/r/il/153c9a/5405889153/il_fullxfull.5405889153_9pcn.jpg"
-    ],
-    "etsyTitle": "Embroidered lace tablecloth, gift,lace tablecloth , vintage, handmade lace tablecloth.thanksgiving day.",
-    "etsyUrl": "",
-    "shopierUrl": "",
-    "kind": "home",
-    "sold": false
-  },
-  {
-    "id": "dantel-masa-ortusu-100",
-    "title": "Yuvarlak dantel masa örtüsü, 100 cm",
-    "description": "El yapımı, tığ işi yuvarlak dantel masa örtüsü. Çap: 100 cm.",
-    "price": 4478.0,
-    "currency": "TRY",
-    "category": "Dantel Örtüler",
-    "images": [
-      "https://i.etsystatic.com/30795214/r/il/69475e/5405964365/il_fullxfull.5405964365_c9zk.jpg",
-      "https://i.etsystatic.com/30795214/r/il/125aba/5357800858/il_fullxfull.5357800858_rj74.jpg",
-      "https://i.etsystatic.com/30795214/r/il/d4bce9/5405966709/il_fullxfull.5405966709_jxg8.jpg",
-      "https://i.etsystatic.com/30795214/r/il/8b72cb/5357802454/il_fullxfull.5357802454_ml2n.jpg"
-    ],
-    "etsyTitle": "lace tablecloth ,vintage, handmade lace tablecloth",
     "etsyUrl": "",
     "shopierUrl": "",
     "kind": "home",
