@@ -237,3 +237,12 @@ footer .brand .logo{width:44px;height:44px}
 @media(max-width:860px){.studio{grid-template-columns:1fr}.reels{gap:12px}.reel{padding:8px 8px 34px}.reel:nth-child(2){margin-top:28px}}
 .facts{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:860px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .reviews-link{margin-top:10px!important}.reviews-link a{font-weight:600;color:var(--tangd);text-underline-offset:3px}
+/* social proof */
+.hero-rating{margin:4px 0 0;font-size:.95rem}.hero-rating a{color:var(--soft);text-underline-offset:3px}
+.proof{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:20px;margin-top:22px;max-width:900px}
+.rating{display:flex;flex-direction:column;gap:2px;justify-content:center;background:var(--green);color:#f4f1e8;border-radius:16px;padding:18px 20px;text-decoration:none}
+.rating b{font-family:var(--serif);font-size:1.6rem;color:var(--mustard)}.rating span{font-size:.9rem}.rating em{font-family:var(--hand);font-style:normal;font-size:1.3rem;color:#f4f1e8;margin-top:4px}
+.quote{margin:0;background:#fffdf8;border-radius:16px;padding:18px 22px;box-shadow:0 6px 18px rgba(45,42,36,.08);position:relative}
+.quote p{margin:0;font-family:var(--serif);font-size:1.1rem;line-height:1.4}.quote .tr{font-family:var(--sans);font-size:.9rem;color:var(--soft);margin-top:6px}
+.quote footer{margin-top:10px;font-size:.85rem;font-weight:600;color:var(--green);border:0;padding:0;display:block}
+@media(max-width:700px){.proof{grid-template-columns:1fr}}
