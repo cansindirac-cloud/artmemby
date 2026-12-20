@@ -223,21 +223,6 @@
     "sold": false
   },
   {
-    "id": "balkabagi-amerikan-servis",
-    "title": "Balkabağı amerikan servis",
-    "description": "Balkabağı şeklinde, çiçekli kumaşlardan patchwork amerikan servis. Sonbahar sofraları için.",
-    "price": null,
-    "currency": "TRY",
-    "category": "Ev",
-    "images": [
-      "images/servis.jpg"
-    ],
-    "etsyUrl": "",
-    "shopierUrl": "",
-    "kind": "home",
-    "sold": false
-  },
-  {
     "id": "patchwork-yelek",
     "title": "Patchwork yelek",
     "description": "Mavi ve pembe tonlarda pamuklu kumaşlardan patchwork yelek. Önü bağcıklı, iki cepli.",
