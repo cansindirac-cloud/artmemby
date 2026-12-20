@@ -1,0 +1,27 @@
+:root{--bg:#faf7f2;--ink:#2b2622;--muted:#7a6f66;--accent:#b5562f;--card:#fff;--line:#e8e0d6}
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,"Times New Roman",serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:inherit}.top{display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+.brand{font-size:1.6rem;font-weight:700;text-decoration:none;letter-spacing:.02em}nav a{margin-left:20px;text-decoration:none;font-family:system-ui,sans-serif;font-size:.95rem}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;padding:60px 5vw}.hero-img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:200px 200px 16px 16px;background:#efe6da}.kicker{font-family:system-ui,sans-serif;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}.hero h1{font-size:clamp(2rem,5vw,3.4rem);margin:0 0 12px}.hero p{max-width:520px;margin:0 0 28px;color:var(--muted);font-family:system-ui,sans-serif}
+.btn{display:inline-block;padding:12px 22px;border-radius:999px;background:var(--accent);color:#fff;text-decoration:none;font-family:system-ui,sans-serif;font-size:.95rem;border:0;cursor:pointer}
+.btn.alt{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.products{padding:20px 5vw 60px}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px;font-family:system-ui,sans-serif}
+.filters button{border:1px solid var(--line);background:#fff;padding:6px 14px;border-radius:999px;cursor:pointer}.filters button.on{background:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer}
+.card img{width:100%;aspect-ratio:1;object-fit:cover;background:#eee}.card .info{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{margin:0;font-size:1.05rem}.price{color:var(--accent);font-family:system-ui,sans-serif;font-weight:600}
+.buy{display:flex;gap:8px;margin-top:auto}.buy .btn{flex:1;text-align:center;padding:9px 10px;font-size:.85rem}
+.about{max-width:720px;margin:0 auto;padding:40px 5vw 80px;text-align:center}
+footer{border-top:1px solid var(--line);text-align:center;padding:24px;color:var(--muted);font-family:system-ui,sans-serif;font-size:.85rem}
+dialog{border:0;border-radius:16px;max-width:860px;width:92vw;padding:0}dialog::backdrop{background:rgba(0,0,0,.5)}
+.detail{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:24px}.detail img{width:100%;border-radius:10px}.thumbs{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}.thumbs img{width:56px;height:56px;object-fit:cover;cursor:pointer}
+.detail p{white-space:pre-line;font-family:system-ui,sans-serif;font-size:.92rem;color:#4a423c;max-height:40vh;overflow:auto}
+.close{position:absolute;top:8px;right:12px;font-size:1.8rem;background:none;border:0;cursor:pointer}
+@media(max-width:700px){.detail{grid-template-columns:1fr}nav a{margin-left:12px}}
+.promise{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:24px 5vw;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-family:system-ui,sans-serif;background:#f3ece2}
+.promise div{display:flex;flex-direction:column;text-align:center}.promise span{color:var(--muted);font-size:.85rem}
+.cat-title{grid-column:1/-1;margin:24px 0 0;font-size:1.5rem}.shops{margin-top:24px}
+@media(max-width:800px){.hero{grid-template-columns:1fr}.hero-img{max-width:380px;margin:0 auto}.promise{grid-template-columns:1fr 1fr}}
+.hero h1{line-height:1.15}.buy .btn{white-space:nowrap;padding:9px 6px;font-size:.82rem}
+@media(max-width:600px){.top{flex-wrap:wrap;gap:4px}nav{display:flex;flex-wrap:wrap;gap:4px 14px}nav a{margin-left:0;font-size:.88rem}.grid{grid-template-columns:1fr 1fr;gap:12px}.card .info{padding:10px}.card h3{font-size:.92rem}.buy{flex-direction:column;gap:6px}.hero{padding:32px 5vw}}
