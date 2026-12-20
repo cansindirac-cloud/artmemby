@@ -12,10 +12,11 @@ const buy = (p) => p.sold ? `<p class="sold">yuvasını buldu ♡</p>` : `<div c
   <a class="btn" href="${esc(shopierLink(p))}" target="_blank" rel="noopener">${p.shopierUrl ? "Shopier'den al" : "Shopier'de gör"}</a>
   <a class="alt-link" href="${esc(etsyLink(p))}" target="_blank" rel="noopener">Yurt dışındaysan → Etsy</a></div>
   ${p.shopierUrl ? "" : `<p class="find">Shopier mağazama yönlendirileceksin.</p>`}`;
+const IG_DM = "https://ig.me/m/artmemby";
 
 function gallery(p, key) {
   const ims = (p.images || []).filter(safe);
-  return `<div class="gallery" data-g="${key}">
+  return `<div class="gallery" data-g="${key}" role="region" aria-label="${esc(p.name || p.title)} fotoğrafları">
     <div class="frame"><div class="strip">${ims.map((u, i) => `<img src="${esc(img(u))}" alt="${esc(p.name || p.title)}, fotoğraf ${i + 1}" loading="${i ? "lazy" : "eager"}">`).join("")}</div>
     ${ims.length > 1 ? `<div class="arrows"><button data-d="-1" aria-label="Önceki fotoğraf">‹</button><button data-d="1" aria-label="Sonraki fotoğraf">›</button></div>` : ""}</div>
     ${ims.length > 1 ? `<div class="thumbs">${ims.map((u, i) => `<button data-i="${i}" class="${i ? "" : "on"}" aria-label="Fotoğraf ${i + 1}"><img src="${esc(img(u, "il_170x135"))}" alt="" loading="lazy"></button>`).join("")}</div>` : ""}
@@ -40,7 +41,7 @@ function render(products) {
   const home = products.filter((p) => p.kind !== "doll");
   const pick = (id, n) => { const p = products.find((x) => x.id === id); return p && p.images[n]; };
 
-  const col = [["mandalina-bez-bebek", 4, "Mandalina"], ["kar-tanesi-bez-bebek", 5, "Kar Tanesi"], ["waldorf-bez-bebek", 6, "Kıvırcık"]];
+  const col = [["mandalina-bez-bebek", 4, "Mandalina"], ["kar-tanesi-bez-bebek", 5, "Kar Tanesi"], ["waldorf-bez-bebek", 0, "Kıvırcık"]];
   document.getElementById("collage").innerHTML = col.map(([id, n, label]) => pick(id, n) ? `<a class="pol" href="#${id}"><img src="${esc(img(pick(id, n)))}" alt="${esc(label)}"><span>${esc(label)}</span></a>` : "").join("");
 
   const open = dolls.filter((p) => !p.sold).length;
@@ -52,7 +53,9 @@ function render(products) {
     <div>
       <div class="gtag"><p class="hello">${esc(p.hello || p.name)}</p><p class="meta">${esc([p.tagline, p.size].filter(Boolean).join(" · "))}</p></div>
       <div class="price-row"><span class="price">${esc(money(p.price, p.currency))}</span>${buy(p)}</div>
+      <p class="ask"><a href="${IG_DM}" target="_blank" rel="noopener">Bu bebeği sor →</a> <button type="button" class="share" data-id="${esc(p.id)}" data-name="${esc(p.name)}">Linkini paylaş</button></p>
       <p class="story">${esc(p.story)}</p>
+      <button type="button" class="more-story" aria-expanded="false">hikayesini oku</button>
       <ul class="chips">${(p.details || []).map((d) => `<li>${esc(d)}</li>`).join("")}</ul>
     </div></article>`).join("");
 
@@ -80,7 +83,39 @@ function render(products) {
     const open = () => openDetail(products.find((p) => p.id === c.dataset.id));
     c.addEventListener("click", open);
   });
-  wireGallery(document.getElementById("doll-list"));
+  const list = document.getElementById("doll-list");
+  wireGallery(list);
+  list.querySelectorAll(".more-story").forEach((b) => b.addEventListener("click", () => {
+    const open = b.closest(".doll").classList.toggle("story-open");
+    b.setAttribute("aria-expanded", open); b.textContent = open ? "daha az" : "hikayesini oku";
+  }));
+  list.querySelectorAll(".share").forEach((b) => b.addEventListener("click", async () => {
+    const url = location.origin + location.pathname + "#" + b.dataset.id;
+    try {
+      if (navigator.share) await navigator.share({ title: b.dataset.name + " | ArtMemby", url });
+      else { await navigator.clipboard.writeText(url); b.textContent = "link kopyalandı ✓"; setTimeout(() => (b.textContent = "Linkini paylaş"), 2000); }
+    } catch (e) {}
+  }));
+  setupBuybar(dolls);
+}
+
+function setupBuybar(dolls) {
+  const bar = document.getElementById("buybar");
+  if (!("IntersectionObserver" in window)) return;
+  const vis = new Map(); let orderVisible = false;
+  const update = () => {
+    const id = [...vis.entries()].filter(([, v]) => v).map(([k]) => k)[0];
+    const p = dolls.find((x) => x.id === id);
+    if (!p || p.sold || orderVisible) { bar.hidden = true; return; }
+    bar.hidden = false;
+    document.getElementById("bb-name").textContent = p.name;
+    document.getElementById("bb-price").textContent = money(p.price, p.currency);
+    const a = document.getElementById("bb-btn"); a.href = shopierLink(p); a.textContent = p.shopierUrl ? "Shopier'den al" : "Shopier'de gör";
+  };
+  const io = new IntersectionObserver((es) => { es.forEach((e) => vis.set(e.target.id, e.isIntersecting)); update(); }, { rootMargin: "-35% 0px -35% 0px" });
+  document.querySelectorAll(".doll").forEach((el) => io.observe(el));
+  const io2 = new IntersectionObserver((es) => { orderVisible = es[0].isIntersecting; update(); });
+  io2.observe(document.getElementById("siparis"));
 }
 
 function openDetail(p) {
@@ -101,7 +136,7 @@ fetch("products.json").then((r) => r.json()).then((d) => {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduce || !("IntersectionObserver" in window)) { gift.classList.add("open"); return; }
   const io = new IntersectionObserver((es) => {
-    if (es.some((e) => e.isIntersecting)) { io.disconnect(); setTimeout(() => gift.classList.add("open"), 2500); }
+    if (es.some((e) => e.isIntersecting)) { io.disconnect(); setTimeout(() => gift.classList.add("open"), matchMedia("(max-width: 860px)").matches ? 4000 : 2500); }
   }, { threshold: 0.6 });
   io.observe(gift);
 });
