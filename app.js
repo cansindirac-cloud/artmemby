@@ -47,7 +47,7 @@ function render(products) {
   document.getElementById("collage").innerHTML = col.map(([id, n, label]) => pick(id, n) ? `<a class="pol" href="#${id}"><img src="${esc(img(pick(id, n)))}" alt="${esc(label)}"><span>${esc(label)}</span></a>` : "").join("");
 
   const open = dolls.filter((p) => !p.sold).length;
-  document.getElementById("count").textContent = open ? `Şu an ${open} bebek yuva arıyor · her biri tek` : "";
+  document.getElementById("count").textContent = open ? `Şu an ${open} bebek yuva arıyor. Her birinden dünyada yalnızca bir tane var.` : "";
   document.getElementById("doll-index").innerHTML = dolls.map((p) => `<a href="#${esc(p.id)}" class="mini${p.sold ? " is-sold" : ""}"><img src="${esc(img(p.images[0], "il_340x270"))}" alt="" loading="lazy"><b>${esc(p.name)}</b><span>${p.sold ? "yuvasını buldu" : esc(money(p.price, p.currency))}</span></a>`).join("");
 
   document.getElementById("doll-list").innerHTML = dolls.map((p, k) => `<article class="doll${p.sold ? " is-sold" : ""}" id="${esc(p.id)}">
