@@ -131,6 +131,15 @@ function openDetail(p) {
 document.getElementById("close").addEventListener("click", () => document.getElementById("detail").close());
 document.getElementById("detail").addEventListener("click", (e) => { if (e.target.id === "detail") e.target.close(); });
 document.getElementById("year").textContent = new Date().getFullYear();
+{
+  const vids = document.querySelectorAll(".reel video");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (still || !("IntersectionObserver" in window)) vids.forEach((v) => (v.controls = true));
+  else {
+    const vio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) e.target.play().catch(() => { e.target.controls = true; }); else e.target.pause(); }), { threshold: 0.4 });
+    vids.forEach((v) => vio.observe(v));
+  }
+}
 const gift = document.getElementById("gift");
 document.getElementById("lid").addEventListener("click", () => gift.classList.add("open"));
 fetch("products.json").then((r) => r.json()).then((d) => {

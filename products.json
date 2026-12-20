@@ -240,6 +240,21 @@
     "sold": false
   },
   {
+    "id": "balkabagi-amerikan-servis",
+    "title": "Balkabağı amerikan servis",
+    "description": "Balkabağı şeklinde, çiçekli kumaşlardan patchwork amerikan servis. Sonbahar sofraları için.",
+    "price": null,
+    "currency": "TRY",
+    "category": "Ev",
+    "images": [
+      "images/servis.jpg"
+    ],
+    "etsyUrl": "",
+    "shopierUrl": "https://www.shopier.com/ArtMemby/54467682",
+    "kind": "home",
+    "sold": false
+  },
+  {
     "id": "yilbasi-canta",
     "title": "Noel temalı makyaj çantası",
     "description": "Bej-beyaz pötikare kumaştan, fermuarlı, saplı makyaj çantası. Üzerinde aplike çam ağacı ve hediye paketleri var.",
