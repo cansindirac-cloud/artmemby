@@ -138,6 +138,21 @@
     "sold": false
   },
   {
+    "id": "patchwork-kirlent",
+    "title": "Patchwork kırlent",
+    "description": "Pembe, mavi ve yeşil pamuklu kumaşlardan, kütük ev (log cabin) desenli patchwork kırlent. Her parçası elde birleştirildi.",
+    "price": null,
+    "currency": "TRY",
+    "category": "Ev",
+    "images": [
+      "images/kirlent.jpg"
+    ],
+    "etsyUrl": "",
+    "shopierUrl": "",
+    "kind": "home",
+    "sold": false
+  },
+  {
     "id": "patchwork-kitap-kilifi-1",
     "title": "Patchwork kitap kılıfı, geyik işlemeli",
     "description": "Doğal pamuklu kumaşlardan patchwork tekniğiyle diktiğim, içi dolgulu kitap kılıfı. Her biri tek ve özel.\n\nKitabını çantada çizilmekten, tozdan ve köşelerinin bükülmesinden korur. Dantel detaylar ve çiçek işlemeleriyle romantik bir görünümü var. Kitap seven birine güzel bir hediye.\n\nÖlçü: 33 × 24 cm",
@@ -171,6 +186,82 @@
       "https://i.etsystatic.com/30795214/r/il/878060/7859188059/il_fullxfull.7859188059_b0ch.jpg"
     ],
     "etsyTitle": "Handmade quilted book sleeve, cotton patchwork book cover, gift for book lovers, padded book protector, handmade birthday gift, private gift",
+    "etsyUrl": "",
+    "shopierUrl": "",
+    "kind": "home",
+    "sold": false
+  },
+  {
+    "id": "portakal-organizer",
+    "title": "Portakal desenli organizer kılıf",
+    "description": "Portakal desenli, fermuarlı, içi cepli organizer kılıf. Tablet, defter, kalem ve küçük eşyalar için bölmeleri var.",
+    "price": null,
+    "currency": "TRY",
+    "category": "Ev",
+    "images": [
+      "images/organizer-2.jpg",
+      "images/organizer-1.jpg"
+    ],
+    "etsyUrl": "",
+    "shopierUrl": "",
+    "kind": "home",
+    "sold": false
+  },
+  {
+    "id": "cicekli-laptop-kilifi",
+    "title": "Çiçekli laptop kılıfı",
+    "description": "Çiçek desenli pamuklu kumaştan, fermuarlı, dolgulu laptop kılıfı.",
+    "price": null,
+    "currency": "TRY",
+    "category": "Ev",
+    "images": [
+      "images/laptop.jpg"
+    ],
+    "etsyUrl": "",
+    "shopierUrl": "",
+    "kind": "home",
+    "sold": false
+  },
+  {
+    "id": "balkabagi-amerikan-servis",
+    "title": "Balkabağı amerikan servis",
+    "description": "Balkabağı şeklinde, çiçekli kumaşlardan patchwork amerikan servis. Sonbahar sofraları için.",
+    "price": null,
+    "currency": "TRY",
+    "category": "Ev",
+    "images": [
+      "images/servis.jpg"
+    ],
+    "etsyUrl": "",
+    "shopierUrl": "",
+    "kind": "home",
+    "sold": false
+  },
+  {
+    "id": "patchwork-yelek",
+    "title": "Patchwork yelek",
+    "description": "Mavi ve pembe tonlarda pamuklu kumaşlardan patchwork yelek. Önü bağcıklı, iki cepli.",
+    "price": null,
+    "currency": "TRY",
+    "category": "Ev",
+    "images": [
+      "images/yelek.jpg"
+    ],
+    "etsyUrl": "",
+    "shopierUrl": "",
+    "kind": "home",
+    "sold": false
+  },
+  {
+    "id": "yilbasi-canta",
+    "title": "Yılbaşı temalı ekose çanta",
+    "description": "Pembe-beyaz ekose kumaştan, fermuarlı, saplı çanta. Üzerinde aplike çam ağacı ve hediye paketleri var.",
+    "price": null,
+    "currency": "TRY",
+    "category": "Ev",
+    "images": [
+      "images/canta.jpg"
+    ],
     "etsyUrl": "",
     "shopierUrl": "",
     "kind": "home",

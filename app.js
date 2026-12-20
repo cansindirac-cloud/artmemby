@@ -2,9 +2,9 @@
 const SHOP_ETSY = "https://www.etsy.com/shop/ArtMemby";
 const SHOP_SHOPIER = "https://www.shopier.com/ArtMemby";
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
-const safe = (u) => (/^https:\/\//.test(u || "") ? u : "");
+const safe = (u) => (/^(https:\/\/|images\/[\w.-]+$)/.test(u || "") ? u : "");
 const img = (u, size = "il_794xN") => safe(u).replace("il_fullxfull", size);
-const money = (p, c) => new Intl.NumberFormat("tr-TR", { style: "currency", currency: c || "TRY", maximumFractionDigits: 0 }).format(p);
+const money = (p, c) => !p ? "Fiyatı Shopier'de" : new Intl.NumberFormat("tr-TR", { style: "currency", currency: c || "TRY", maximumFractionDigits: 0 }).format(p);
 
 const etsyLink = (p) => safe(p.etsyUrl) || SHOP_ETSY;
 const shopierLink = (p) => safe(p.shopierUrl) || SHOP_SHOPIER;
