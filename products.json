@@ -193,8 +193,8 @@
   },
   {
     "id": "portakal-organizer",
-    "title": "Portakal desenli organizer kılıf",
-    "description": "Portakal desenli, fermuarlı, içi cepli organizer kılıf. Tablet, defter, kalem ve küçük eşyalar için bölmeleri var.",
+    "title": "Mandalinalı tablet ve çalışma çantası",
+    "description": "Mandalina desenli, fermuarlı, kapitone dolgulu tablet ve çalışma çantası. İçinde tablet, defter, kalem ve küçük eşyalar için cepler ve bölmeler var.",
     "price": null,
     "currency": "TRY",
     "category": "Ev",
@@ -203,7 +203,7 @@
       "images/organizer-1.jpg"
     ],
     "etsyUrl": "",
-    "shopierUrl": "",
+    "shopierUrl": "https://www.shopier.com/ArtMemby/46906743",
     "kind": "home",
     "sold": false
   },
