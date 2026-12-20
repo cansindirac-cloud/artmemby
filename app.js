@@ -6,11 +6,12 @@ const safe = (u) => (/^https:\/\//.test(u || "") ? u : "");
 const img = (u, size = "il_794xN") => safe(u).replace("il_fullxfull", size);
 const money = (p, c) => new Intl.NumberFormat("tr-TR", { style: "currency", currency: c || "TRY", maximumFractionDigits: 0 }).format(p);
 
-const etsyLink = (p) => safe(p.etsyUrl) || SHOP_ETSY + "?search_query=" + encodeURIComponent((p.etsyTitle || p.title).split(/[,.]/).slice(0, 3).join(" ").replace(/\s+/g, " ").trim());
+const etsyLink = (p) => safe(p.etsyUrl) || SHOP_ETSY;
 const shopierLink = (p) => safe(p.shopierUrl) || SHOP_SHOPIER;
-const buy = (p) => `<div class="buy">
-  <a class="btn" href="${esc(shopierLink(p))}" target="_blank" rel="noopener">Shopier'den al</a>
-  <a class="btn line" href="${esc(etsyLink(p))}" target="_blank" rel="noopener">Etsy'den al</a></div>`;
+const buy = (p) => p.sold ? `<p class="sold">yuvasını buldu ♡</p>` : `<div class="buy">
+  <a class="btn" href="${esc(shopierLink(p))}" target="_blank" rel="noopener">${p.shopierUrl ? "Shopier'den al" : "Shopier'de gör"}</a>
+  <a class="alt-link" href="${esc(etsyLink(p))}" target="_blank" rel="noopener">Yurt dışındaysan → Etsy</a></div>
+  ${p.shopierUrl ? "" : `<p class="find">Shopier mağazama yönlendirileceksin.</p>`}`;
 
 function gallery(p, key) {
   const ims = (p.images || []).filter(safe);
@@ -42,13 +43,17 @@ function render(products) {
   const col = [["mandalina-bez-bebek", 4, "Mandalina"], ["kar-tanesi-bez-bebek", 5, "Kar Tanesi"], ["waldorf-bez-bebek", 6, "adını sen koy"]];
   document.getElementById("collage").innerHTML = col.map(([id, n, label]) => pick(id, n) ? `<a class="pol" href="#${id}"><img src="${esc(img(pick(id, n)))}" alt="${esc(label)}"><span>${esc(label)}</span></a>` : "").join("");
 
-  document.getElementById("doll-list").innerHTML = dolls.map((p, k) => `<article class="doll" id="${esc(p.id)}">
+  const open = dolls.filter((p) => !p.sold).length;
+  document.getElementById("count").textContent = open ? `Şu an ${open} bebek yuva arıyor · her biri tek` : "";
+  document.getElementById("doll-index").innerHTML = dolls.map((p) => `<a href="#${esc(p.id)}" class="mini${p.sold ? " is-sold" : ""}"><img src="${esc(img(p.images[0], "il_340x270"))}" alt="" loading="lazy"><b>${esc(p.name)}</b><span>${p.sold ? "yuvasını buldu" : esc(money(p.price, p.currency))}</span></a>`).join("");
+
+  document.getElementById("doll-list").innerHTML = dolls.map((p, k) => `<article class="doll${p.sold ? " is-sold" : ""}" id="${esc(p.id)}">
     ${gallery(p, k)}
     <div>
       <div class="gtag"><p class="hello">${esc(p.hello || p.name)}</p><p class="meta">${esc([p.tagline, p.size].filter(Boolean).join(" · "))}</p></div>
+      <div class="price-row"><span class="price">${esc(money(p.price, p.currency))}</span>${buy(p)}</div>
       <p class="story">${esc(p.story)}</p>
       <ul class="chips">${(p.details || []).map((d) => `<li>${esc(d)}</li>`).join("")}</ul>
-      <div class="price-row"><span class="price">${esc(money(p.price, p.currency))}</span>${buy(p)}</div>
     </div></article>`).join("");
 
   const steps = [
@@ -68,13 +73,12 @@ function render(products) {
   document.getElementById("box-grid").innerHTML = box.map(([id, n, t, d]) => pick(id, n) ? `<figure><img src="${esc(img(pick(id, n), "il_570xN"))}" alt="${esc(t)}" loading="lazy"><figcaption>${esc(t)}<small>${esc(d)}</small></figcaption></figure>` : "").join("");
 
   const grid = document.getElementById("home-grid");
-  grid.innerHTML = home.map((p) => `<article class="card" tabindex="0" data-id="${esc(p.id)}">
+  grid.innerHTML = home.map((p) => `<button type="button" class="card" data-id="${esc(p.id)}">
     <img src="${esc(img(p.images[0], "il_570xN"))}" alt="${esc(p.title)}" loading="lazy">
-    <h3>${esc(p.title)}</h3><p class="price">${esc(money(p.price, p.currency))}</p><p class="more">yakından bak →</p></article>`).join("");
+    <span class="ct">${esc(p.title)}</span><span class="price">${esc(money(p.price, p.currency))}</span><span class="more">yakından bak →</span></button>`).join("");
   grid.querySelectorAll(".card").forEach((c) => {
     const open = () => openDetail(products.find((p) => p.id === c.dataset.id));
     c.addEventListener("click", open);
-    c.addEventListener("keydown", (e) => { if (e.key === "Enter") open(); });
   });
   wireGallery(document.getElementById("doll-list"));
 }
@@ -95,6 +99,10 @@ document.getElementById("lid").addEventListener("click", () => gift.classList.ad
 fetch("products.json").then((r) => r.json()).then((d) => {
   render(d);
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduce) gift.classList.add("open"); else setTimeout(() => gift.classList.add("open"), 3500);
+  if (reduce || !("IntersectionObserver" in window)) { gift.classList.add("open"); return; }
+  const io = new IntersectionObserver((es) => {
+    if (es.some((e) => e.isIntersecting)) { io.disconnect(); setTimeout(() => gift.classList.add("open"), 2500); }
+  }, { threshold: 0.6 });
+  io.observe(gift);
 });
 }

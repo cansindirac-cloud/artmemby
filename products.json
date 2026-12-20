@@ -30,7 +30,8 @@
     ],
     "story": "Kar Tanesi'nin saçlarını tel tel diktim, bu yüzden her kıvrımı biraz farklı. Tilki motifli kazağını, örgü pantolonunu ve minik patiklerini tek tek ördüm. Yanında bir de ekose gömleği var, canı sıkılınca üstünü değiştirebilsin diye.",
     "hello": "Merhaba, ben Kar Tanesi.",
-    "size": "35 cm"
+    "size": "35 cm",
+    "sold": false
   },
   {
     "id": "mandalina-bez-bebek",
@@ -64,7 +65,8 @@
     ],
     "story": "Mandalina zamanı doğdu, adını da oradan aldı. Kızıl saçları, sarı örgü başlığı, yeşil hırkası ve çiçekli elbisesiyle kolunda küçük bir sepet mandalina taşıyor. Ayağında elde örülmüş kırmızı ayakkabılar var.",
     "hello": "Merhaba, ben Mandalina.",
-    "size": ""
+    "size": "",
+    "sold": false
   },
   {
     "id": "molly-bez-bebek",
@@ -97,7 +99,8 @@
     ],
     "story": "Molly'nin saçları pamuk ip ve yünden. Beyaz yakalı mavi elbisesinin eteğinde ince bir dantel var, ayakkabılarını tığla ördüm. Onu çok sevecek bir yuva arıyor.",
     "hello": "Merhaba, ben Molly.",
-    "size": "30 cm"
+    "size": "30 cm",
+    "sold": false
   },
   {
     "id": "waldorf-bez-bebek",
@@ -121,16 +124,17 @@
     "shopierUrl": "",
     "kind": "doll",
     "name": "Adını sen koy",
-    "tagline": "Salopetli, kıvırcık saçlı Waldorf bebek",
+    "tagline": "Adını sen koyacaksın",
     "details": [
       "35 cm",
       "Tiftik saç, pamuk ten, yün dolgu",
       "Lavanta kesesi hediyeli",
       "Hediye paketinde"
     ],
-    "story": "Bu küçük beyefendinin henüz bir adı yok, onu ilk kucaklayan koysun istedim. Kıvırcık saçları tiftikten, ekose gömleğini ve kahverengi salopetini kendim tasarladım. Yanında hediye olarak küçük bir lavanta kesesiyle geliyor.",
+    "story": "Bu bebeğin adını sen koyacaksın. Henüz bir adı yok, çünkü onu ilk kucaklayan koysun istedim. Kıvırcık saçları tiftikten, ekose gömleğini ve kahverengi salopetini kendim tasarladım. Yanında hediye olarak küçük bir lavanta kesesiyle geliyor.",
     "hello": "Merhaba, henüz bir adım yok.",
-    "size": "35 cm"
+    "size": "35 cm",
+    "sold": false
   },
   {
     "id": "patchwork-kitap-kilifi-1",
@@ -149,7 +153,8 @@
     "etsyTitle": "Handmade quilted book sleeve, cotton patchwork book cover, gift for book lovers, padded book protector, handmade birthday gift, private gift",
     "etsyUrl": "",
     "shopierUrl": "",
-    "kind": "home"
+    "kind": "home",
+    "sold": false
   },
   {
     "id": "patchwork-kitap-kilifi-2",
@@ -167,7 +172,8 @@
     "etsyTitle": "Handmade quilted book sleeve, cotton patchwork book cover, gift for book lovers, padded book protector, handmade birthday gift, private gift",
     "etsyUrl": "",
     "shopierUrl": "",
-    "kind": "home"
+    "kind": "home",
+    "sold": false
   },
   {
     "id": "tig-isi-masa-ortusu-150",
@@ -187,7 +193,8 @@
     "etsyTitle": "with a diameter of 150 cm, crochet knitting technique. lace tablecloth , vintage, handmade lace tablecloth",
     "etsyUrl": "",
     "shopierUrl": "",
-    "kind": "home"
+    "kind": "home",
+    "sold": false
   },
   {
     "id": "islemeli-dantel-ortu-85",
@@ -207,7 +214,8 @@
     "etsyTitle": "Embroidered lace tablecloth, gift,lace tablecloth , vintage, handmade lace tablecloth.thanksgiving day.",
     "etsyUrl": "",
     "shopierUrl": "",
-    "kind": "home"
+    "kind": "home",
+    "sold": false
   },
   {
     "id": "dantel-masa-ortusu-100",
@@ -225,6 +233,7 @@
     "etsyTitle": "lace tablecloth ,vintage, handmade lace tablecloth",
     "etsyUrl": "",
     "shopierUrl": "",
-    "kind": "home"
+    "kind": "home",
+    "sold": false
   }
 ]
