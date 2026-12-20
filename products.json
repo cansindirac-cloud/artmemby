@@ -139,8 +139,8 @@
   },
   {
     "id": "patchwork-kirlent",
-    "title": "Patchwork kırlent",
-    "description": "Pembe, mavi ve yeşil pamuklu kumaşlardan, kütük ev (log cabin) desenli patchwork kırlent. Her parçası elde birleştirildi.",
+    "title": "Kırkyama kırlent",
+    "description": "Pembe, mavi ve yeşil pamuklu kumaşlardan, kütük ev (log cabin) desenli kırkyama (patchwork) kırlent. Her parçası elde birleştirildi.",
     "price": null,
     "currency": "TRY",
     "category": "Ev",
@@ -148,7 +148,7 @@
       "images/kirlent.jpg"
     ],
     "etsyUrl": "",
-    "shopierUrl": "",
+    "shopierUrl": "https://www.shopier.com/ArtMemby/54435194",
     "kind": "home",
     "sold": false
   },
