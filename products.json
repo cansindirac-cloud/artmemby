@@ -209,16 +209,17 @@
   },
   {
     "id": "cicekli-laptop-kilifi",
-    "title": "Çiçekli laptop kılıfı",
-    "description": "Çiçek desenli pamuklu kumaştan, fermuarlı, dolgulu laptop kılıfı.",
+    "title": "Çiçekli tablet çantası",
+    "description": "Çiçek desenli pamuklu kumaştan, fermuarlı, kapitone dolgulu tablet çantası.",
     "price": null,
     "currency": "TRY",
     "category": "Ev",
     "images": [
+      "images/tablet-2.jpg",
       "images/laptop.jpg"
     ],
     "etsyUrl": "",
-    "shopierUrl": "",
+    "shopierUrl": "https://www.shopier.com/ArtMemby/54435652",
     "kind": "home",
     "sold": false
   },
