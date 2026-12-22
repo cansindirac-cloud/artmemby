@@ -1,0 +1,32 @@
+name: Etsy iznini ver
+
+on:
+  workflow_dispatch:
+    inputs:
+      adres:
+        description: "İlk çalıştırmada boş bırak. İkincisinde, izinden sonra açılan sayfanın adresini yapıştır"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency: stok
+
+jobs:
+  izin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      ETSY_TOKEN_DOSYASI: ${{ github.workspace }}/../durum/etsy.enc
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: mkdir -p ../durum
+      - name: İzin bağlantısını yaz ya da izni kaydet
+        env:
+          SHOPIER_PAT: ${{ secrets.SHOPIER_PAT }}
+          ETSY_KEY: ${{ secrets.ETSY_KEY }}
+        run: python3 otomasyon/etsy_izin.py
+      - run: bash otomasyon/durum_kaydet.sh
