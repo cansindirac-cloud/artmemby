@@ -6,11 +6,9 @@ El yapımı bez bebekler, patchwork kitap kılıfları ve dantel örtüler. Ür�
 - Etsy'den yeni CSV indirince: `python tools/etsy_csv_to_json.py EtsyListingsDownload.csv products.json`
 - Site GitHub Pages ile yayınlanır.
 
-## Stok eşitleme
+## Stok kontrolü
 
-`.github/workflows/stok.yml` yarım saatte bir Shopier ve Etsy'ye bakar. Bir ürün birinde tükenince öbür mağazadaki ilanı kapatır ve sitede "yuvasını buldu" yazar. Shopier'deki fiyat değişikliği %50'den küçükse siteye geçer. Yapamadığı işi issue olarak açar.
+`.github/workflows/stok.yml` yarım saatte bir Shopier ve Etsy'yi okur. Bir ürün birinde tükendiği hâlde öbür mağazada ya da sitede satılık duruyorsa issue açar, sorun giderilince issue'yu kapatır. Mağazalarda ve sitede hiçbir şeyi değiştirmez.
 
 - Gerekli secret'lar: `SHOPIER_PAT` ve `ETSY_KEY` (`keystring:shared_secret`). Yoksa hiçbir şey yapmaz.
-- Etsy ilanını kapatabilmesi için "Etsy iznini ver" işlemi bir kez çalıştırılır.
-- Yeniden satışa açarken önce tükenen mağazanın stoğunu artırın, sonra `products.json` içinde `sold` alanını `false` yapın.
 - Testler: `python3 -m unittest discover otomasyon`
