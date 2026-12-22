@@ -1,10 +1,11 @@
 {
-const SHOP_ETSY = "https://www.etsy.com/shop/ArtMemby";
+const SHOP_ETSY = "https://artmemby.etsy.com";
 const SHOP_SHOPIER = "https://www.shopier.com/ArtMemby";
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
 const safe = (u) => (/^(https:\/\/|images\/[\w.-]+$)/.test(u || "") ? u : "");
 const img = (u, size = "il_794xN") => safe(u).replace("il_fullxfull", size);
 const money = (p, c) => !p ? "Fiyatı Shopier'de" : new Intl.NumberFormat("tr-TR", { style: "currency", currency: c || "TRY", maximumFractionDigits: 0 }).format(p);
+const abroad = (p) => p.etsyPrice ? `<span class="abroad">Yurt dışı (Etsy): ${esc(money(p.etsyPrice, p.currency))}</span>` : "";
 
 const etsyLink = (p) => safe(p.etsyUrl) || SHOP_ETSY;
 const shopierLink = (p) => safe(p.shopierUrl) || SHOP_SHOPIER;
@@ -54,7 +55,7 @@ function render(products) {
     ${gallery(p, k)}
     <div>
       <div class="gtag"><p class="hello">${esc(p.hello || p.name)}</p><p class="meta">${esc([p.tagline, p.size].filter(Boolean).join(" · "))}</p></div>
-      <div class="price-row"><span class="price">${esc(money(p.price, p.currency))}</span>${buy(p)}</div>
+      <div class="price-row"><span class="price">${esc(money(p.price, p.currency))}${abroad(p)}</span>${buy(p)}</div>
       <p class="ask"><a href="${IG_DM}" target="_blank" rel="noopener">Bu bebeği sor →</a> <button type="button" class="share" data-id="${esc(p.id)}" data-name="${esc(p.name)}">Linkini paylaş</button></p>
       <p class="story">${esc(p.story)}</p>
       <button type="button" class="more-story" aria-expanded="false">hikayesini oku</button>
@@ -123,7 +124,7 @@ function setupBuybar(dolls) {
 function openDetail(p) {
   const body = document.getElementById("detail-body");
   body.innerHTML = `<div class="dbody">${gallery(p, "d")}<div><h2>${esc(p.title)}</h2>
-    <span class="price">${esc(money(p.price, p.currency))}</span><p class="desc">${esc(p.description)}</p>${buy(p)}</div></div>`;
+    <span class="price">${esc(money(p.price, p.currency))}${abroad(p)}</span><p class="desc">${esc(p.description)}</p>${buy(p)}</div></div>`;
   wireGallery(body);
   document.getElementById("detail").showModal();
 }

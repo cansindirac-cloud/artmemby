@@ -246,3 +246,5 @@ footer .brand .logo{width:44px;height:44px}
 .quote p{margin:0;font-family:var(--serif);font-size:1.1rem;line-height:1.4}.quote .tr{font-family:var(--sans);font-size:.9rem;color:var(--soft);margin-top:6px}
 .quote footer{margin-top:10px;font-size:.85rem;font-weight:600;color:var(--green);border:0;padding:0;display:block}
 @media(max-width:700px){.proof{grid-template-columns:1fr}}
+
+.abroad{display:block;font-family:Figtree,sans-serif;font-size:.85rem;font-weight:400;opacity:.75}
