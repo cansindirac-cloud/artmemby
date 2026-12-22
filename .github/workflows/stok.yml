@@ -1,0 +1,36 @@
+name: Stok kontrolü
+
+on:
+  schedule:
+    - cron: "17,47 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  actions: write
+
+concurrency: stok
+
+jobs:
+  kontrol:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      UYARI_DOSYASI: ${{ github.workspace }}/../uyari.json
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Mağazalara bak
+        env:
+          SHOPIER_PAT: ${{ secrets.SHOPIER_PAT }}
+          ETSY_KEY: ${{ secrets.ETSY_KEY }}
+        run: python3 otomasyon/stok.py
+      - name: Haber ver
+        run: bash otomasyon/uyari.sh
+      - name: Zamanlamayı canlı tut
+        # GitHub, 60 gün değişiklik olmayan herkese açık depolarda zamanlamayı kapatıyor.
+        if: github.event_name == 'schedule'
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/stok.yml/enable" --silent
